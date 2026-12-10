@@ -11,229 +11,358 @@ ICONIC UNIVERSITY PROJECT CAPSTONE
 
 ## Overview
 
-**NAVENIE AMS (Academic Management System)** is a professional offline standalone school management solution developed to simplify academic administration in primary, secondary, and tertiary educational institutions. The system enables schools to efficiently manage student records, examination results, user accounts, and generate printable reports while maintaining a secure local SQLite database.
+🎓 NAVENIE AMS v1.0 – Initial Stable Release
+NAVENIE AMS (Academic Management System) is an offline, standalone school management solution developed to simplify academic administration and improve operational efficiency in educational institutions.
 
-The project also includes a **Parent Result Checking Portal**, a Flask-powered web application that allows parents and guardians to securely access students' academic results through a web browser.
+The system provides tools for managing student information, academic records, examination results, staff records, payment records, and other essential school administrative activities.
+
+NAVENIE AMS consists of two applications:
+
+NAVENIE AMS Desktop Application: A standalone Windows application for school administration.
+
+NAVENIE AMS Parent Result Checking Portal: A Flask-based web application that allows parents and guardians to access students' examination results through a web browser.
+
+Official GitHub Repository:
+https://github.com/angelnaitbj/Navenie-AMS-PRJ
+
+Latest Software Version: Visit the repository's Releases section, open the latest published release, and download the available software from its Assets section.
+
+01 | ✨ System Features
+🖥️ 1.1 NAVENIE AMS Desktop Application
+Student Registration and Record Management
+
+Examination Result Management
+
+Continuous Assessment Entry
+
+Automatic Grade Calculation
+
+Student Search and Filtering
+
+Academic Session and Term Management
+
+User Authentication
+
+PDF Result Printing
+
+Excel Export
+
+Local SQLite Database
+
+Backup and Restore Support
+
+🌐 1.2 Parent Result Checking Portal
+Parent Login
+
+Student Information Dashboard
+
+Academic Session and Term Selection
+
+Examination Result Viewing
+
+Result Sheet Download
+
+Result Sheet Printing
+
+Responsive Web Interface
+
+Flask Backend Integration
+
+Session-Based Authentication
+
+02 | 🛠️ Technologies Used
+Technology | Purpose -- | -- Python | Core application development Tkinter | Desktop graphical interface Flask | Parent Result Portal backend SQLite3 | Database management HTML5 | Web page structure CSS3 | Web page styling JavaScript | Frontend interaction Bootstrap 5 | Responsive interface ReportLab | PDF report generation OpenPyXL | Excel export Pillow | Image processing PyInstaller | Windows executable packaging
+03 | 📦 Installation and Setup
+3.1 Download the Software
+Visit the official NAVENIE AMS GitHub repository.
+
+Click the Releases section.
+
+Open the latest published release.
+
+Download the available installation package and application files from the release's Assets section.
+
+Extract the downloaded files if necessary.
+
+Official Repository:
+https://github.com/angelnaitbj/Navenie-AMS-PRJ
+
+3.2 Install the Desktop Application
+Locate NAVENIE_AMS_Setup.exe.
+
+Double-click the installer.
+
+Follow the installation instructions.
+
+Complete the installation.
+
+Launch NAVENIE AMS from the installed application shortcut.
+
+3.3 Default Administrator Login
+The initial administrator credentials supplied with the application are:
+
+Username: admin
+Password: admin
+Security Recommendation: Change the default administrator password immediately after the first successful login, where the Change Password feature is available. Do not retain default credentials in a production environment.
+
+3.4 Parent Result Portal Executables
+The NAVENIE AMS v1.0 release includes two separate executable versions of the Parent Result Checking Portal.
+
+Both executables are already compiled and provided with the release. Users can select the appropriate version depending on their intended access environment.
+
+Executable | Server Configuration | Intended Purpose -- | -- | -- NAVENIE AMS.exe | 127.0.0.1:5000 | Local feedback, development, demonstration and testing NAVENIE AMS Open Server.exe | 0.0.0.0:5000 | Network access through available network interfaces
+Remember:
+
+NAVENIE AMS.exe is intended for local feedback and testing.
+
+NAVENIE AMS Open Server.exe is the included network-enabled version.
+
+0.0.0.0 is a listening address, not a browser destination.
+
+Other devices on the school network should use the hosting computer's actual IPv4 address.
+
+WAN access requires additional network and production deployment configuration.
+
+The hosting computer must remain powered on and the portal service must remain running.
+
+Remember:
+
+NAVENIE AMS.exe is intended for local feedback and testing.
+
+NAVENIE AMS Open Server.exe is the included network-enabled version.
+
+0.0.0.0 is a listening address, not a browser destination.
+
+Other devices on the school network should use the hosting computer's actual IPv4 address.
+
+WAN access requires additional network and production deployment configuration.
+
+The hosting computer must remain powered on and the portal service must remain running.
+
+4.5 Rebuilding the Parent Result Portal from Source Code
+Users who want to modify the Flask backend, change the server configuration or create a new executable can rebuild the application from the project source code.
+
+Official GitHub Repository:
+https://github.com/angelnaitbj/Navenie-AMS-PRJ
+
+A. Locate the Source Code
+Open the official GitHub repository.
+
+Click the Code button.
+
+Select Download ZIP, or clone the repository.
+
+Extract the downloaded ZIP file.
+
+Open the extracted Navenie-AMS-PRJ project folder.
+
+Locate and open the AMS Result Checking folder.
+
+Navigate to the Parent Result Portal source-code directory.
+
+B. Locate the Flask Backend File
+Locate the Flask backend file named app.py.
+
+Open it using Visual Studio Code or another suitable Python code editor.
+
+Scroll to the bottom of the file.
+
+Locate the existing Flask server startup configuration.
+
+The default local configuration may look like this:
+
+app.run(
+    host="127.0.0.1",
+    port=5000,
+    debug=True
+)
+C. Configure the Network Version
+To rebuild the network-enabled version, modify the existing server startup configuration to use:
+
+# ==========================================================
+# START SERVER
+# ==========================================================
+if name == "main":
+check_database()
 
 
-# Components
+print()
+print("NAVENIE AMS PARENT RESULT PORTAL")
+print("Local Access: http://127.0.0.1:5000")
+print("Network Access: http://HOST-COMPUTER-IP:5000")
+print()
 
-## 1. NAVENIE_AMS_Setup.exe
+app.run(
+    host="0.0.0.0",
+    port=5000,
+    debug=False,
+    threaded=True
+)</span></code></pre><p><span>Save the modified </span><code><span>app.py</span></code><span> file.</span></p><p><strong><span>Important:</span></strong></p><ul><li><p><span>Modify the existing server startup block rather than adding a second </span><code><span>if __name__ == "__main__":</span></code><span> block.</span></p></li><li><p><span>Ensure that </span><code><span>check_database()</span></code><span> is actually defined in the application before including that function call. If it is not defined, do not include the call.</span></p></li><li><p><span>The </span><code><span>0.0.0.0</span></code><span> address is for server listening, not browser access.</span></p></li><li><p><span>Use </span><code><span>debug=False</span></code><span> for the network build.</span></p></li></ul><h4><span>D. Test the Modified Source Code</span></h4><p><span>Before rebuilding the executable:</span></p><ol start="1"><li><p><span>Open the source-code folder in Visual Studio Code.</span></p></li><li><p><span>Open the integrated terminal.</span></p></li><li><p><span>Run:</span></p></li></ol><pre><code><span>python app.py</span></code></pre><ol start="4"><li><p><span>Wait for the Flask server to start.</span></p></li><li><p><span>Open a browser on the hosting computer.</span></p></li><li><p><span>Visit:</span></p></li></ol><pre><code><span>http://127.0.0.1:5000</span></code></pre><ol start="7"><li><p><span>Confirm that the Parent Result Portal loads correctly.</span></p></li></ol><h4><span>E. Install or Upgrade PyInstaller</span></h4><p><span>Run the following command in the terminal:</span></p><pre><code><span>python -m pip install --upgrade pyinstaller</span></code></pre><p><span>Ensure that all required Python packages are installed in the same Python environment used for building.</span></p><h4><span>F. Build the Default Feedback Executable</span></h4><p><span>Configure the Flask application to use:</span></p><pre><code><span>app.run(
+host="127.0.0.1",
+port=5000,
+debug=False
 
-The offline desktop application designed for school administrators, examination officers, teachers, and bursars.
+    
+  
 
-### Features
+)
 
-* Student Registration
-* Student Record Management
-* Examination Result Entry
-* Continuous Assessment Management
-* Automatic Grade Computation
-* Student Search
-* Class Management
-* Academic Session Management
-* PDF Result Printing
-* Excel Export
-* User Authentication
-* Local SQLite Database
-* Secure Offline Operation
-* Backup & Restore Support
+From the directory containing app.py, run:
 
+pyinstaller --noconfirm --clean --onefile --noconsole --name "NAVENIE AMS" --add-data "templates;templates" --add-data "static;static" app.py
+The resulting executable will be:
 
-## 2. NAVENIE AMS.exe (Parent Result Checking Portal)
-
-A Flask-powered web application that enables parents and guardians to securely access students' examination results through a web browser.
-
-### Features
-
-* Secure Parent Login
-* Student Information Display
-* Academic Session Selection
-* Academic Term Selection
-* View Examination Results
-* Download / Print Result Sheet
-* Responsive User Interface
-* Direct Connection to NAVENIE AMS Database
-* Session-Based Authentication
-
-
-# Technologies Used
-
-* Python
-* Tkinter
-* Flask
-* HTML5
-* CSS3
-* JavaScript
-* Bootstrap 5
-* SQLite3
-* ReportLab
-* OpenPyXL
-* PyInstaller
-* Inno Setup Compiler
-
-
-# Project Structure
-
-```text
-NAVENIE AMS
-│
-├── NAVENIE_AMS_Setup.exe
-│
-├── Parent Result Portal
-│     ├── NAVENIE AMS.exe
-│     ├── backend
-│     ├── templates
-│     ├── static
-│     └── school.db
-│
-└── Database
-      school.db
-
-
-# Parent Result Portal
-
-The Parent Result Portal retrieves student records directly from the NAVENIE AMS SQLite database.
-
-Parents authenticate using:
-
-* **Username:** Student Full Name
-* **Password:** Admission Number
-
-After successful login, parents can:
-
-* View Student Information
-* Select Academic Session
-* Select Academic Term
-* View Examination Results
-* Download or Print Result Sheets
-
-
-# Running the Parent Result Portal
-
-## Important Notice
-
-> **The Flask server must be running before the Parent Result Portal can be accessed.**
-
-Start the Flask backend by running:
-
-```bash
-py backend/"NAVENIE AMS.py"
-```
-
-or by launching:
-
-```text
 NAVENIE AMS.exe
-```
+G. Build the Network Version
+Configure the Flask application to use:
 
-Once the Flask server is running, open your web browser and navigate to:
-
-```text
-http://127.0.0.1:5000
-```
-
-The Parent Result Checking Portal login page will be displayed.
-
-
-# System Requirements
-
-* Windows 10 / Windows 11
-* Python 3.10 or later (Development Environment)
-* Modern Web Browser (Chrome, Edge, Firefox, etc.)
-* SQLite Database
-
-
-# Default Database Location
-
-```text
-%APPDATA%\NAVENIE AMS\school.db
-```
-
-The Parent Result Portal automatically connects to the existing NAVENIE AMS database.
-
-
-# Installation
-
-## Offline Desktop Application
-
+app.run(
+host="0.0.0.0",
+port=5000,
+debug=False,
+threaded=True
+)
 Run:
 
-```text
-NAVENIE_AMS_Setup.exe
-```
+pyinstaller --noconfirm --clean --onefile --noconsole --name "NAVENIE AMS Open Server" --add-data "templates;templates" --add-data "static;static" app.py
+The resulting executable will be:
 
-Follow the installation wizard to install NAVENIE AMS.
+NAVENIE AMS Open Server.exe
+Additional Build Requirements:
 
-## Parent Result Portal
+The templates and static folders must be included in the build. If the application uses other resources, such as images, logos, JSON configuration files or database files, include them as required.
 
-Launch:
+The example PyInstaller commands assume that templates and static are directly inside the directory containing app.py. Adjust the paths to match the actual project structure.
 
-```text
-NAVENIE AMS.exe
-```
+If using auto-py-to-exe, configure the same executable name, one-file or one-directory option, additional files and destination folders.
 
-This starts the Flask backend server. After the server starts successfully, open:
+Note: The two executables require separate builds because their Flask host configurations are different. The existing release already includes both versions, so rebuilding is only necessary when modifying or updating the source code.
 
-```text
-http://127.0.0.1:5000
-```
+05 | 💾 Database
+NAVENIE AMS uses a local SQLite database.
 
-or allow the application to automatically launch your default web browser if configured.
+The desktop application's database is located at:
 
+%APPDATA%\NAVENIE AMS\school.db
+On Windows, %APPDATA% normally points to the current user's Roaming AppData directory.
 
-# Security Features
+Example database location:
 
-* Secure Login Authentication
-* Session-Based Authentication
-* Protected Dashboard Access
-* Secure Local SQLite Database
-* Unauthorized Access Prevention
+C:\Users\USERNAME\AppData\Roaming\NAVENIE AMS\school.db
+Replace USERNAME with the Windows account name.
 
+The database stores the desktop application's records.
 
-# Future Enhancements
+Important: Keep the database file protected and create regular backups to prevent accidental data loss.
 
-* Cloud Database Integration (Supabase/PostgreSQL)
-* Online Synchronization
-* SMS Notification System
-* Email Notification System
-* Student Portal
-* Teacher Portal
-* Parent Portal Enhancements
-* Mobile Application
-* Online Payment Integration
-* Multi-School Management
-* Cloud Backup & Restore
+The Parent Result Checking Portal should be treated as a separate application. Do not assume that the desktop database and portal database automatically synchronise unless the relevant integration has been configured.
 
+06 | ⚠️ Important Notes
+NAVENIE AMS is designed as an offline standalone school management application.
 
-# Developer
+The desktop application uses a local SQLite database.
 
-## **ANGEL NAITBJ**
+The Parent Result Checking Portal requires its Flask backend service to be running.
 
-### **(NORBERT APRIL IGWE THEO BAR-JEHOSHUA ANGEL)**
+Internet access is not required for local operation of the desktop application.
 
-**Founder, Software Engineer & System Architect**
+Two Parent Result Portal executables are included in the release.
 
-**NAVENIE Technologies**
+NAVENIE AMS.exe is intended for local feedback, development, demonstration and testing.
 
-Developer of the **NAVENIE Academic Management System (NAVENIE AMS)** and the **Parent Result Checking Portal**, focused on building innovative educational technologies that enhance school administration, academic management, and digital transformation within educational institutions.
+NAVENIE AMS Open Server.exe is configured for network access.
 
+The Parent Result Portal can be accessed over a local network when the required network settings are in place.
 
-# License
+External access requires suitable public network connectivity and router configuration.
 
-This project is released under the **MIT License**.
+The desktop application and Parent Result Portal should not be assumed to synchronise their databases automatically.
 
+Protect student information, administrator credentials and application configuration files.
 
-# Acknowledgements
+Change default administrator credentials before using the system in a live environment.
 
-Special appreciation goes to Iconic Open University, Sokoto, for providing the academic environment and opportunity for this project, and to my project supervisor, Dr. Ajayi Olugbenga, for his invaluable guidance, encouragement, constructive feedback, and professional support throughout the development of the system.
+Cloud database integration, including Supabase and PostgreSQL, is planned for future releases.
 
-I also extend my sincere gratitude to all contributors, testers, educational institutions, and users whose feedback, suggestions, and support have contributed to the continuous development, refinement, and improvement of the NAVENIE Academic Management System (AMS).
+At St. Paul's Schools, external access was intended to improve the distribution of examination results by allowing parents and guardians to view and download their children's results remotely through a web browser. This approach can reduce unnecessary visits to the administrator's office and improve access to academic information.
 
+07 | 🚀 Future Updates
+Potential future improvements include:
 
-## ⭐ Support the Project
+Cloud Synchronization
 
-If you find this project useful, please consider giving it a **⭐ Star** on GitHub and sharing it with others.
+Supabase Integration
 
-Your support helps improve the project and encourages continued development of innovative educational software solutions.
+PostgreSQL Support
 
+Mobile Application
+
+Teacher Portal
+
+Student Portal
+
+Online School Fee Payments
+
+SMS and Email Notifications
+
+REST API
+
+Multi-School Management
+
+08 | 👨‍💻 Developer
+ANGEL NAITBJ
+(Norbert April Igwe Theo Bar-Jehoshua Angel)
+
+Founder, Software Engineer & System Architect
+
+NAVENIE Technologies
+
+09 | 📥 Download and Latest Releases
+Visit the official NAVENIE AMS repository:
+
+https://github.com/angelnaitbj/Navenie-AMS-PRJ
+
+To obtain the latest version of NAVENIE AMS:
+
+Open the GitHub repository.
+
+Locate and click Releases.
+
+Open the latest published release.
+
+Scroll to the Assets section.
+
+Download the available installation package and application files.
+
+Extract the downloaded files if necessary.
+
+Follow the installation instructions provided in this README.
+
+The release includes the following Parent Result Portal executables:
+
+NAVENIE AMS.exe – Local feedback and testing version.
+
+NAVENIE AMS Open Server.exe – Network-enabled version configured for 0.0.0.0:5000.
+
+Latest Software Version: Always visit the repository's Releases section and download the latest published software from the release's Assets area rather than relying on an older downloaded copy of the project.
+
+10 | 🙏 Acknowledgement
+Thank you for using NAVENIE AMS.
+
+Your feedback, suggestions and contributions are appreciated as the system continues to develop and improve.
+
+NAVENIE AMS – Simplifying Academic Administration Through Technology.
+
+# 🎓 NAVENIE AMS v1.0 – Initial Stable Release
+NAVENIE AMS (Academic Management System) is an offline, standalone school management solution developed to simplify academic administration and improve operational efficiency in educational institutions.
+
+The system provides tools for managing student information, academic records, examination results, staff records, payment records, and other essential school administrative activities.
+
+NAVENIE AMS consists of two applications:
+
+NAVENIE AMS Desktop Application: A standalone Windows application for school administration.
+NAVENIE AMS Parent Result Checking Portal: A Flask-based web application that allows parents and guardians to access students' examination results through a web browser.
+Official GitHub Repository:
+https://github.com/angelnaitbj/Navenie-AMS-PRJ
+
+Latest Software Version: Visit the repository's [Releases](https://github.com/angelnaitbj/Navenie-AMS-PRJ/releases) section, open the latest published release, and download the available software from its Assets section.
